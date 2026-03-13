@@ -7,20 +7,19 @@ interface CalculationResult {
 }
 
 const ErdosGraphApp: React.FC = () => {
-  const [authorA, setAuthorA] = useState<string>('');
-  const [authorB, setAuthorB] = useState<string>('');
+  const [erdosAuthor, setErdosAuthor] = useState<string>('');
+  const [distanceAuthorA, setDistanceAuthorA] = useState<string>('');
+  const [distanceAuthorB, setDistanceAuthorB] = useState<string>('');
   const [result, setResult] = useState<CalculationResult | null>(null);
 
   // --- Logic Handlers ---
   const handleSingleCalculation = () => {
-    // Logic for finding Erdős number would go here
-    console.log(`Calculating Erdős number for: ${authorA}`);
-    setResult({ value: 3, path: ["Paul Erdős", "Author X", "Author Y", authorA] });
+  console.log(`Calculating Erdős number for: ${erdosAuthor}`);
+  setResult({ value: 3, path: ["Paul Erdős", "Author X", "Author Y", erdosAuthor] });
   };
 
   const handleDistanceCalculation = () => {
-    // Logic for distance between two authors
-    console.log(`Calculating distance between ${authorA} and ${authorB}`);
+    console.log(`Calculating distance between ${distanceAuthorA} and ${distanceAuthorB}`);
     setResult({ value: 5 });
   };
 
@@ -54,8 +53,8 @@ const ErdosGraphApp: React.FC = () => {
               type="text"
               placeholder="Enter Author Name..."
               className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all mb-4"
-              value={authorA}
-              onChange={(e) => setAuthorA(e.target.value)}
+              value={erdosAuthor}
+              onChange={(e) => setErdosAuthor(e.target.value)}
             />
             <button 
               onClick={handleSingleCalculation}
@@ -73,13 +72,15 @@ const ErdosGraphApp: React.FC = () => {
                 type="text"
                 placeholder="First Author..."
                 className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
-                onChange={(e) => setAuthorA(e.target.value)}
+                value={distanceAuthorA}
+                onChange={(e) => setDistanceAuthorA(e.target.value)}    
               />
               <input 
                 type="text"
                 placeholder="Second Author..."
                 className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
-                onChange={(e) => setAuthorB(e.target.value)}
+                value={distanceAuthorB}
+                onChange={(e) => setDistanceAuthorB(e.target.value)}
               />
             </div>
             <button 
@@ -93,7 +94,16 @@ const ErdosGraphApp: React.FC = () => {
 
         {/* Results Display */}
         {result && (
-          <div className="mt-12 p-8 bg-blue-900 text-white rounded-3xl text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div
+            className="mt-12 p-8 bg-blue-900 text-white rounded-3xl text-center"
+            style={{ animation: 'fadeSlideIn 0.5s ease forwards' }}
+          >
+            <style>{`
+              @keyframes fadeSlideIn {
+                from { opacity: 0; transform: translateY(16px); }
+                to   { opacity: 1; transform: translateY(0); }
+              }
+            `}</style>
             <span className="text-blue-200 uppercase tracking-widest text-sm font-bold">The Result</span>
             <div className="text-5xl font-mono mt-2 mb-4">{result.value}</div>
             {result.path && (
